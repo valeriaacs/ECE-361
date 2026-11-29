@@ -70,3 +70,6 @@ Each tick prints one UTC line followed by a final verdict upon arrival:
 ```text
 YYYY-MM-DD HH:MM:SS state=<STATE> temp=<T.T> rh=<H.H> leds=0x<X> status=0x<XXXXXXXX>
 VERDICT: <ACCEPTED|REJECTED>
+
+## Data Structures
+store_t (store.c) now uses a Binary Search Tree keyed by timestamp (K1).
