@@ -23,7 +23,7 @@ state_t lock_step(state_t s, event_t e, action_t *action);
 /*Maps an input key character to its state machine event*/
 int lock_event(state_t s, char c);
 
-/*Returns a state enum value*/
+/*Returns a string of a state enum value*/
 const char *state_name(state_t s); 
 
 #endif /*LOCK_H*/

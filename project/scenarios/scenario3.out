@@ -1,0 +1,12 @@
+2026-10-06 08:00:00 state=IN_TRANSIT temp=5.0 rh=50.0 leds=0x1 status=0x00000009
+2026-10-06 08:00:01 state=IN_TRANSIT temp=5.0 rh=50.0 leds=0x1 status=0x00000009
+2026-10-06 08:00:02 state=IN_TRANSIT temp=2.0 rh=50.0 leds=0x1 status=0x00000009
+2026-10-06 08:00:03 state=IN_TRANSIT temp=2.0 rh=50.0 leds=0x1 status=0x00000009
+2026-10-06 08:00:04 state=IN_TRANSIT temp=2.0 rh=50.0 leds=0x1 status=0x00000009
+2026-10-06 08:00:05 state=IN_TRANSIT temp=8.0 rh=50.0 leds=0x1 status=0x00000009
+2026-10-06 08:00:06 state=IN_TRANSIT temp=8.0 rh=50.0 leds=0x1 status=0x00000009
+2026-10-06 08:00:07 state=IN_TRANSIT temp=8.0 rh=50.0 leds=0x1 status=0x00000009
+2026-10-06 08:00:08 state=EXCURSION temp=1.9 rh=50.0 leds=0x2 status=0x00000012
+2026-10-06 08:00:09 state=EXCURSION temp=1.9 rh=50.0 leds=0x2 status=0x00000012
+2026-10-06 08:00:10 state=BREACHED temp=5.0 rh=50.0 leds=0x5 status=0x0000006C
+VERDICT: REJECTED

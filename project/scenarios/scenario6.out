@@ -1,0 +1,18 @@
+=== COLD CHAIN SHIPMENT REPORT (DEVICE D) ===
+Start Time      : 2026-10-06 08:00:00 UTC
+End Time        : 2026-10-06 08:01:30 UTC
+Total Ticks     : 91 (store=91, aux=91)
+BST Height      : 91
+Hash Buckets    : 3 used
+Temp Range (C)  : 4.0 to 9.0
+Excursion Ticks : 15 / 300 max
+
+--- State Breakdown (S4 Hash Table) ---
+STATE           TICKS  TRANSITIONS      MIN_C      MAX_C
+SEALED              0            0          -          -
+IN_TRANSIT         17            2        4.0        5.0
+EXCURSION          15            1        9.0        9.0
+RECOVERED          59            1        4.0        4.0
+BREACHED            0            0          -          -
+
+VERDICT: ACCEPTED

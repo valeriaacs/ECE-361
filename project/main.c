@@ -32,11 +32,11 @@
 #define BREACH_TICKS_MAX     300
 
 /* Status word bit layout:
- *  bits [2:0] : state (3 bits)
- *  bit  [3]   : IN_RANGE (1 bit)
- *  bit  [4]   : EXCURSION_LAMP (1 bit)
- *  bit  [5]   : REJECT (1 bit)
- *  bit  [6]   : shipment arrived (1 bit)
+-  bits [2:0] : state (3 bits)
+-  bit  [3]   : IN_RANGE (1 bit)
+-  bit  [4]   : EXCURSION_LAMP (1 bit)
+-  bit  [5]   : REJECT (1 bit)
+-  bit  [6]   : shipment arrived (1 bit)
  */
 static uint32_t pack_status_word(state_t state, uint32_t leds, bool arrived) {
     uint32_t status = 0;
@@ -199,6 +199,14 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
+    aux_t *aux = aux_create(5);
+    if (aux == NULL) {
+        fprintf(stderr, "Failed to allocate aux hash table\n");
+        store_destroy(store);
+        scenario_free(&sc);
+        return 1;
+    }
+
     /* Device state & counters */
     state_t state = STATE_SEALED;
     uint32_t prev_sw = 0;
@@ -300,7 +308,7 @@ int main(int argc, char *argv[]) {
         iom361_writeReg(base, LEDS_REG, leds, &rc);
         iom361_writeReg(base, RGB_LED_REG, rgb_for_state(state), &rc);
 
-        /* 4. Pack status word and store record */
+        /* 4. Pack status word, store record in BST, and aggregate in S4 hash table */
         uint32_t status = pack_status_word(state, leds, arrived);
         record_t rec = {
             .reading = reading,
@@ -308,6 +316,7 @@ int main(int argc, char *argv[]) {
             .status = status
         };
         store_insert(store, &rec);
+        aux_record(aux, state, &rec);
 
         /* 5. Print trace line if not in --report mode */
         if (!report_only) {
@@ -322,13 +331,20 @@ int main(int argc, char *argv[]) {
                    (unsigned)status);
         }
 
-        /* Print verdict when ARRIVE occurs */
-        if (arrived && !report_only) {
-            printf("VERDICT: %s\n", (state == STATE_BREACHED) ? "REJECTED" : "ACCEPTED");
+        /* Stop logging when ARRIVE occurs */
+        if (arrived) {
+            if (!report_only) {
+                printf("VERDICT: %s\n", (state == STATE_BREACHED) ? "REJECTED" : "ACCEPTED");
+            }
             break;
         }
     }
 
+    if (report_only) {
+        report_generate(stdout, store, aux, state, total_excursion_ticks);
+    }
+
+    aux_destroy(aux);
     store_destroy(store);
     scenario_free(&sc);
     return 0;
