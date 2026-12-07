@@ -1,0 +1,4 @@
+logger
+tests/test_project
+*.o
+tests/*.o
